@@ -9,34 +9,44 @@
 <body>
     <div class="game-container">
         <h1>贪吃蛇游戏</h1>
-        <div class="score-board">
-            <span>得分: <span id="score">0</span></span>
-            <span>最高分: <span id="highScore">0</span></span>
-        </div>
-        <div class="settings-panel">
-            <div class="speed-control">
-                <label for="speedSlider">游戏速度: <span id="speedValue">5</span></label>
-                <input type="range" id="speedSlider" min="1" max="10" value="5">
+        <div class="game-layout">
+            <div class="left-panel">
+                <div class="score-board">
+                    <span>得分: <span id="score">0</span></span>
+                    <span>最高分: <span id="highScore">0</span></span>
+                </div>
+
+                <div class="settings-panel">
+                    <div class="speed-control">
+                        <label for="speedSlider">游戏速度: <span id="speedValue">3</span></label>
+                        <input type="range" id="speedSlider" min="1" max="10" value="3">
+                    </div>
+                    <div class="theme-control">
+                        <label for="themeSelect">主题色调:</label>
+                        <select id="themeSelect">
+                            <option value="classic">经典绿</option>
+                            <option value="blue">海洋蓝</option>
+                            <option value="purple">梦幻紫</option>
+                            <option value="orange">活力橙</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <p>使用方向键控制蛇的移动</p>
+                    <p>空格键重新开始游戏</p>
+                    <button id="restartBtn" class="hidden">重新开始</button>
+                    <button id="debugBtn" style="margin-top: 10px; padding: 10px 20px; background: #666; color: white; border: none; border-radius: 5px; cursor: pointer;">调试主题</button>
+                </div>
             </div>
-            <div class="theme-control">
-                <label for="themeSelect">主题色调:</label>
-                <select id="themeSelect">
-                    <option value="classic">经典绿</option>
-                    <option value="blue">海洋蓝</option>
-                    <option value="purple">梦幻紫</option>
-                    <option value="orange">活力橙</option>
-                </select>
+
+            <div class="right-panel">
+                <canvas id="gameCanvas" width="600" height="600"></canvas>
+                <div id="gameOver" class="game-over hidden">
+                    <h2>游戏结束！</h2>
+                    <p>最终得分: <span id="finalScore">0</span></p>
+                </div>
             </div>
-        </div>
-        <canvas id="gameCanvas" width="600" height="600"></canvas>
-        <div class="game-controls">
-            <p>使用方向键控制蛇的移动</p>
-            <p>空格键重新开始游戏</p>
-            <button id="restartBtn" class="hidden">重新开始</button>
-        </div>
-        <div id="gameOver" class="game-over hidden">
-            <h2>游戏结束！</h2>
-            <p>最终得分: <span id="finalScore">0</span></p>
         </div>
     </div>
     <script src="script.js"></script>

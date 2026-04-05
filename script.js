@@ -1,7 +1,7 @@
 // 游戏配置
 const GRID_SIZE = 30;
 const CELL_SIZE = 20;
-const INITIAL_SPEED = 150;
+const INITIAL_SPEED = 200;
 const SPEED_INCREMENT = 5;
 
 // 主题配置
@@ -57,21 +57,69 @@ const restartBtn = document.getElementById('restartBtn');
 const speedSlider = document.getElementById('speedSlider');
 const speedValue = document.getElementById('speedValue');
 const themeSelect = document.getElementById('themeSelect');
+const debugBtn = document.getElementById('debugBtn');
 
 // 初始化最高分显示
 highScoreElement.textContent = highScore;
 
 // 从localStorage加载设置
-const savedSpeed = parseInt(localStorage.getItem('snakeSpeed') || '5');
+const savedSpeed = parseInt(localStorage.getItem('snakeSpeed') || '3');
 const savedTheme = localStorage.getItem('snakeTheme') || 'classic';
 speedSlider.value = savedSpeed;
 speedValue.textContent = savedSpeed;
 themeSelect.value = savedTheme;
 applyTheme(savedTheme);
 
-// 事件监听器
-speedSlider.addEventListener('input', updateSpeed);
-themeSelect.addEventListener('change', changeTheme);
+// 确保DOM加载完成后再添加事件监听器
+document.addEventListener('DOMContentLoaded', function() {
+    // 重新获取DOM元素，确保它们存在
+    const themeSelect = document.getElementById('themeSelect');
+    const debugBtn = document.getElementById('debugBtn');
+
+    console.log('DOM loaded. Elements found:');
+    console.log('themeSelect:', themeSelect);
+    console.log('debugBtn:', debugBtn);
+
+    // 添加事件监听器
+    if (themeSelect) {
+        themeSelect.addEventListener('change', function() {
+            console.log('Theme select changed to:', themeSelect.value);
+            changeTheme();
+        });
+        console.log('Theme select event listener added');
+    } else {
+        console.error('themeSelect element not found');
+    }
+
+    if (debugBtn) {
+        debugBtn.addEventListener('click', debugTheme);
+        console.log('Debug button event listener added');
+    } else {
+        console.error('debugBtn element not found');
+    }
+
+    // 初始化速度滑块事件
+    const speedSlider = document.getElementById('speedSlider');
+    if (speedSlider) {
+        speedSlider.addEventListener('input', updateSpeed);
+        console.log('Speed slider event listener added');
+    }
+});
+
+// 调试函数
+function debugTheme() {
+    console.log('Current theme:', currentTheme);
+    console.log('Theme select value:', themeSelect.value);
+    const container = document.querySelector('.game-container');
+    console.log('Container classes:', container.className);
+
+    // 显示当前主题的CSS变量值
+    const styles = window.getComputedStyle(container);
+    console.log('CSS variables:');
+    console.log('--theme-color:', styles.getPropertyValue('--theme-color'));
+    console.log('--theme-color-dark:', styles.getPropertyValue('--theme-color-dark'));
+    console.log('--theme-shadow:', styles.getPropertyValue('--theme-shadow'));
+}
 
 // 更新速度
 function updateSpeed() {
@@ -88,15 +136,17 @@ function updateSpeed() {
 
 // 根据速度值获取间隔时间
 function getIntervalFromSpeed(speed) {
-    // 速度值1-10，映射到200-50毫秒（数值越大，间隔越小，速度越快）
-    return Math.max(50, 200 - (speed - 1) * 16.67);
+    // 速度值1-10，映射到300-100毫秒（数值越大，间隔越小，速度越快）
+    return Math.max(100, 300 - (speed - 1) * 22.22);
 }
 
 // 切换主题
 function changeTheme() {
     const theme = themeSelect.value;
+    console.log('Changing theme to:', theme);
     applyTheme(theme);
     localStorage.setItem('snakeTheme', theme);
+    debugTheme();
 }
 
 // 应用主题
@@ -107,6 +157,11 @@ function applyTheme(theme) {
     container.classList.remove('theme-classic', 'theme-blue', 'theme-purple', 'theme-orange');
     // 添加新主题类
     container.classList.add(`theme-${theme}`);
+
+    // 立即重新绘制游戏以应用新主题
+    if (snake.length > 0) {
+        draw();
+    }
 }
 
 // 初始化游戏
@@ -135,7 +190,7 @@ function initGame() {
     // 开始游戏
     gameRunning = true;
     const initialSpeed = getIntervalFromSpeed(speedSlider.value);
-    gameLoop = setInterval(updateGame, initialSpeed);
+    gameLoop = setInterval(updateGame, initialSpeed * 1.5); // 默认速度降低50%
 }
 
 // 生成食物

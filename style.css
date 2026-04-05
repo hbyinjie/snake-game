@@ -18,15 +18,37 @@ body {
 .game-container {
     text-align: center;
     background: linear-gradient(145deg, #2d2d2d 0%, #1a1a1a 100%);
-    padding: 40px;
+    padding: 30px;
     border-radius: 20px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5),
                 0 0 60px var(--theme-shadow),
                 inset 0 0 20px rgba(255, 255, 255, 0.05);
-    max-width: 800px;
+    max-width: 1200px;
     width: 100%;
     position: relative;
     overflow: hidden;
+}
+
+.game-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.left-panel {
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
 }
 
 .game-container::before {
@@ -46,7 +68,57 @@ body {
     to { transform: rotate(360deg); }
 }
 
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .left-panel {
+        flex: 1;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .right-panel {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    #gameCanvas {
+        width: 100%;
+        max-width: 400px;
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .score-board {
+        font-size: 20px;
+        padding: 15px;
+    }
+
+    .settings-panel {
+        padding: 20px;
+    }
+
+    .speed-control, .theme-control {
+        padding: 15px;
+    }
+}
+
 h1 {
+    width: 100%;
+    text-align: center;
     margin-bottom: 30px;
     color: var(--theme-color);
     text-shadow: 0 0 20px var(--theme-shadow),
@@ -60,7 +132,7 @@ h1 {
 h1::after {
     content: '';
     display: block;
-    width: 100px;
+    width: 150px;
     height: 3px;
     background: linear-gradient(90deg, transparent, var(--theme-color), transparent);
     margin: 15px auto;
@@ -70,13 +142,14 @@ h1::after {
 .score-board {
     display: flex;
     justify-content: space-around;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     font-size: 24px;
     font-weight: 700;
     background: rgba(0, 0, 0, 0.3);
-    padding: 15px;
+    padding: 20px;
     border-radius: 15px;
     backdrop-filter: blur(10px);
+    text-align: center;
 }
 
 .score-board span {
@@ -97,25 +170,54 @@ h1::after {
     border: 3px solid var(--theme-border);
     background-color: #0a0a0a;
     display: block;
-    margin: 0 auto 30px;
+    margin: 0 auto;
     border-radius: 10px;
     box-shadow: 0 0 30px var(--theme-shadow),
                 inset 0 0 50px rgba(0, 0, 0, 0.5);
+    max-width: 100%;
+    height: auto;
 }
 
 .game-controls {
-    margin-top: 30px;
+    margin-top: 20px;
     font-size: 16px;
     color: #e0e0e0;
     line-height: 1.6;
 }
 
 .game-controls p {
-    margin: 8px 0;
-    padding: 8px 16px;
+    margin: 10px 0;
+    padding: 12px 20px;
     background: rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
-    display: inline-block;
+    border-radius: 10px;
+    display: block;
+    text-align: left;
+}
+
+#restartBtn {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 18px;
+    background: linear-gradient(135deg, var(--theme-color), var(--theme-color-dark));
+    color: #000000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px var(--theme-shadow);
+    text-transform: uppercase;
+    width: 100%;
+}
+
+#restartBtn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 30px var(--theme-shadow);
+}
+
+#restartBtn:active {
+    transform: translateY(0) scale(0.98);
 }
 
 #restartBtn {
@@ -143,18 +245,47 @@ h1::after {
     transform: translateY(0) scale(0.98);
 }
 
+#debugBtn {
+    margin-top: 10px;
+    padding: 12px 24px;
+    font-size: 14px;
+    background: linear-gradient(135deg, #555, #333);
+    color: #ffffff;
+    border: 2px solid var(--theme-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#debugBtn:hover {
+    background: linear-gradient(135deg, var(--theme-color), var(--theme-color-dark));
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px var(--theme-shadow);
+}
+
+#debugBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
 .hidden {
     display: none;
 }
 
 .game-over {
-    margin-top: 30px;
+    margin-top: 20px;
     padding: 25px;
     background: linear-gradient(135deg, var(--theme-over), rgba(255, 255, 255, 0.1));
     border-radius: 15px;
     animation: pulse 0.8s ease-in-out infinite;
     box-shadow: 0 10px 30px var(--theme-over);
     border: 2px solid var(--theme-over);
+    text-align: center;
 }
 
 @keyframes pulse {
@@ -176,13 +307,11 @@ h1::after {
 
 .settings-panel {
     display: flex;
-    justify-content: space-around;
-    margin: 30px 0;
+    flex-direction: column;
+    margin: 20px 0;
     padding: 25px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
     border-radius: 15px;
-    flex-wrap: wrap;
-    gap: 30px;
     box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -270,17 +399,42 @@ h1::after {
     letter-spacing: 0.5px;
     transition: all 0.3s ease;
     min-width: 180px;
+    position: relative;
+    z-index: 1000;
 }
 
 #themeSelect:hover {
     border-color: var(--theme-color);
     box-shadow: 0 0 20px var(--theme-shadow);
+    transform: translateY(-1px);
 }
 
 #themeSelect:focus {
     outline: none;
     border-color: var(--theme-color);
     box-shadow: 0 0 30px var(--theme-shadow);
+    outline: 2px solid var(--theme-color);
+    outline-offset: 2px;
+}
+
+#themeSelect option {
+    background: #333;
+    color: #ffffff;
+    padding: 10px;
+}
+
+#themeSelect option:hover {
+    background: var(--theme-color);
+    color: #000000;
+}
+
+/* 默认主题（经典绿） */
+:root {
+    --theme-color: #00ff00;
+    --theme-color-dark: #00cc00;
+    --theme-shadow: rgba(0, 255, 0, 0.3);
+    --theme-border: #00ff00;
+    --theme-over: #ff0000;
 }
 
 /* 主题样式 */
